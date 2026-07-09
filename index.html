@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>椰皇 · 个人站</title>
+    <!-- 干净柔和的风格，突出 “椰皇” 二字 -->
+    <style>
+        /* 全局重置 & 字体 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #f7f3e9 0%, #e8e0d5 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', 'PingFang SC', Roboto, 'Helvetica Neue', sans-serif;
+            padding: 1.5rem;
+        }
+
+        /* 卡片 — 像椰子壳一样温润 */
+        .card {
+            max-width: 720px;
+            width: 100%;
+            background: rgba(255, 251, 240, 0.7);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            border-radius: 64px 64px 48px 48px;
+            box-shadow: 
+                0 20px 40px rgba(0, 0, 0, 0.08),
+                0 8px 24px rgba(0, 0, 0, 0.04),
+                inset 0 1px 0 rgba(255, 255, 255, 0.6);
+            padding: 3.5rem 2.5rem 4rem;
+            text-align: center;
+            transition: transform 0.25s ease, box-shadow 0.3s ease;
+            border: 1px solid rgba(255, 245, 215, 0.3);
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 
+                0 32px 56px rgba(0, 0, 0, 0.10),
+                0 12px 28px rgba(0, 0, 0, 0.06);
+        }
+
+        /* 装饰小元素 — 椰子树 / 椰子 意象 */
+        .icon-row {
+            font-size: 2.8rem;
+            letter-spacing: 0.3rem;
+            margin-bottom: 0.75rem;
+            opacity: 0.6;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.02));
+        }
+
+        /* 主角：椰皇 */
+        .hero-word {
+            font-size: clamp(5rem, 18vw, 9rem);
+            font-weight: 700;
+            color: #3d2c1f;
+            letter-spacing: 0.06em;
+            line-height: 1.1;
+            margin: 0.3rem 0 0.6rem;
+            text-shadow: 
+                0 4px 12px rgba(90, 60, 30, 0.08),
+                0 1px 2px rgba(255, 255, 240, 0.6);
+            position: relative;
+            display: inline-block;
+            padding: 0 0.1em;
+        }
+
+        /* 给 “椰皇” 加一点点椰子纹理感 (装饰线) */
+        .hero-word::after {
+            content: '';
+            position: absolute;
+            bottom: 8px;
+            left: 0;
+            width: 100%;
+            height: 12px;
+            background: radial-gradient(circle at 20% 50%, #b48a6b 1px, transparent 1px);
+            background-size: 16px 8px;
+            opacity: 0.12;
+            pointer-events: none;
+        }
+
+        /* 副标题 / 描述 */
+        .sub-caption {
+            font-size: 1.2rem;
+            font-weight: 400;
+            color: #6b5340;
+            letter-spacing: 0.3em;
+            margin-top: 0.8rem;
+            margin-bottom: 2.2rem;
+            background: rgba(235, 215, 185, 0.2);
+            display: inline-block;
+            padding: 0.25rem 2rem;
+            border-radius: 40px;
+            backdrop-filter: blur(2px);
+            border: 1px solid rgba(200, 170, 140, 0.15);
+        }
+
+        /* 一行小点缀 — 椰子元素 */
+        .coconut-dots {
+            display: flex;
+            justify-content: center;
+            gap: 0.9rem;
+            margin: 1.8rem 0 1.2rem;
+            flex-wrap: wrap;
+        }
+
+        .coconut-dots span {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #a68366;
+            opacity: 0.25;
+            transition: all 0.2s;
+            box-shadow: inset 0 1px 2px rgba(0,0,0,0.05);
+        }
+
+        .coconut-dots span:nth-child(2) { width: 18px; height: 18px; opacity: 0.35; background: #b48a6b; }
+        .coconut-dots span:nth-child(4) { width: 16px; height: 16px; opacity: 0.3; background: #9b7a5e; }
+
+        /* 占位按钮 — 让页面更像一个“个人网站” */
+        .action-hint {
+            margin-top: 2.8rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 1.2rem 2rem;
+        }
+
+        .btn-ghost {
+            background: rgba(60, 45, 30, 0.04);
+            border: 1px solid rgba(90, 70, 50, 0.12);
+            padding: 0.7rem 2rem;
+            border-radius: 60px;
+            font-size: 0.95rem;
+            color: #4d3a2b;
+            text-decoration: none;
+            transition: all 0.2s;
+            backdrop-filter: blur(2px);
+            letter-spacing: 0.04em;
+            font-weight: 450;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.01);
+        }
+
+        .btn-ghost:hover {
+            background: rgba(90, 65, 40, 0.08);
+            border-color: rgba(130, 95, 65, 0.3);
+            transform: scale(0.97);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+            color: #2d1f13;
+        }
+
+        .btn-ghost i {
+            display: inline-block;
+            margin-right: 6px;
+            opacity: 0.6;
+        }
+
+        .footer-note {
+            margin-top: 3.2rem;
+            font-size: 0.8rem;
+            color: #9b8572;
+            letter-spacing: 0.06em;
+            border-top: 1px solid rgba(160, 130, 105, 0.08);
+            padding-top: 2rem;
+            opacity: 0.7;
+            display: flex;
+            justify-content: center;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-note a {
+            color: #7a634f;
+            text-decoration: none;
+            border-bottom: 1px dotted rgba(120, 90, 65, 0.15);
+            transition: border-color 0.15s;
+        }
+
+        .footer-note a:hover {
+            border-bottom-color: #7a634f;
+        }
+
+        /* 移动端适配 */
+        @media (max-width: 480px) {
+            .card {
+                padding: 2.5rem 1.5rem 3rem;
+                border-radius: 40px 40px 28px 28px;
+            }
+            .hero-word {
+                font-size: 4.8rem;
+            }
+            .sub-caption {
+                font-size: 0.95rem;
+                letter-spacing: 0.2em;
+                padding: 0.2rem 1.2rem;
+            }
+            .action-hint {
+                flex-direction: column;
+                gap: 0.8rem;
+            }
+            .btn-ghost {
+                width: 100%;
+                max-width: 240px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <!-- 装饰: 椰子树 emoji + 椰子 -->
+        <div class="icon-row">
+            🌴 🥥 🌴
+        </div>
+
+        <!-- 核心：椰皇 -->
+        <h1 class="hero-word">椰皇</h1>
+
+        <!-- 小副标 -->
+        <div class="sub-caption">
+            · 个人网站 ·
+        </div>
+
+        <!-- 椰子小圆点装饰 (模拟椰子串) -->
+        <div class="coconut-dots">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <!-- 占位行动区 — 让页面看起来像一个真正的个人站雏形 -->
+        <div class="action-hint">
+            <span class="btn-ghost">
+                <i>🌿</i> 关于我
+            </span>
+            <span class="btn-ghost">
+                <i>📬</i> 联系
+            </span>
+            <span class="btn-ghost">
+                <i>📂</i> 作品
+            </span>
+        </div>
+
+        <!-- 页脚 就像 github pages 的印记 -->
+        <div class="footer-note">
+            <span>🍃 托管于 GitHub Pages</span>
+            <span>·</span>
+            <a href="#">椰皇 · 小岛</a>
+            <span>·</span>
+            <span>2026</span>
+        </div>
+    </div>
+
+    <!-- 一个极简的脚本，纯粹为了展示“个人网站”的交互感觉 (点击卡片上的文字会有小反馈) -->
+    <script>
+        (function() {
+            // 让页面更生动：点击 “椰皇” 时展示一个小提示（纯粹好玩）
+            const hero = document.querySelector('.hero-word');
+            if (hero) {
+                hero.style.cursor = 'default';
+                hero.addEventListener('click', function(e) {
+                    // 创建一个微小的浮动标签
+                    const tag = document.createElement('span');
+                    tag.textContent = '🥥 椰皇！';
+                    tag.style.position = 'fixed';
+                    tag.style.left = (e.clientX - 30) + 'px';
+                    tag.style.top = (e.clientY - 40) + 'px';
+                    tag.style.fontSize = '1.8rem';
+                    tag.style.fontWeight = '500';
+                    tag.style.color = '#4d3a2b';
+                    tag.style.background = 'rgba(255, 245, 225, 0.9)';
+                    tag.style.padding = '0.2rem 1.2rem';
+                    tag.style.borderRadius = '40px';
+                    tag.style.boxShadow = '0 8px 20px rgba(0,0,0,0.04)';
+                    tag.style.backdropFilter = 'blur(4px)';
+                    tag.style.border = '1px solid rgba(200,170,140,0.2)';
+                    tag.style.pointerEvents = 'none';
+                    tag.style.transition = 'all 0.5s ease';
+                    tag.style.zIndex = '999';
+                    tag.style.letterSpacing = '0.04em';
+                    document.body.appendChild(tag);
+
+                    // 动画上浮消失
+                    let opacity = 1;
+                    let y = 0;
+                    const interval = setInterval(() => {
+                        y -= 1.6;
+                        opacity -= 0.018;
+                        if (opacity <= 0) {
+                            clearInterval(interval);
+                            if (tag.parentNode) tag.parentNode.removeChild(tag);
+                            return;
+                        }
+                        tag.style.transform = `translateY(${y}px)`;
+                        tag.style.opacity = opacity;
+                    }, 18);
+                });
+            }
+
+            // 控制台彩蛋
+            console.log('🥥 椰皇 · 个人网站');
+            console.log('🍃 欢迎来到我的小站 ~');
+        })();
+    </script>
+
+</body>
+</html>
